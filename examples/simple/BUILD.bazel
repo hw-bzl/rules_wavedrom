@@ -1,0 +1,12 @@
+load("@bazel_skylib//rules:build_test.bzl", "build_test")
+load("@rules_wavedrom//wavedrom:wavedrom_svg.bzl", "wavedrom_svg")
+
+wavedrom_svg(
+    name = "handshake",
+    src = "handshake.json5",
+)
+
+build_test(
+    name = "handshake_test",
+    targets = [":handshake"],
+)

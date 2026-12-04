@@ -1,0 +1,6 @@
+exports_files([
+    "LICENSE",
+    "MODULE.bazel",
+    "package-lock.json",
+    "version.bzl",
+])

@@ -1,0 +1,36 @@
+load("@rules_cc//cc:cc_binary.bzl", "cc_binary")
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+load(":embed_modules.bzl", "embed_modules")
+
+# Turns JavaScript sources into the C table `main.c` reads.
+cc_binary(
+    name = "embed",
+    srcs = ["embed.c"],
+)
+
+# `main.js` plus the upstream JavaScript: the `dependencies` of
+# `//:package.json`, at the versions of `//:package-lock.json`.
+embed_modules(
+    name = "modules",
+    modules = {
+        "main.js": "wavedrom_cli/main.js",
+    },
+    packages = ["@wavedrom_npm//:files"],
+)
+
+cc_library(
+    name = "modules_lib",
+    srcs = [":modules"],
+    hdrs = ["modules.h"],
+)
+
+# The executable of the toolchain rules_wavedrom registers.
+cc_binary(
+    name = "wavedrom_cli",
+    srcs = ["main.c"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":modules_lib",
+        "@quickjs-ng//:quickjs",
+    ],
+)

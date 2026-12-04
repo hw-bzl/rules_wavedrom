@@ -1,0 +1,10 @@
+{
+    reg: [
+        { name: 'opcode', bits: 7, attr: 'OP-IMM' },
+        { name: 'rd', bits: 5 },
+        { name: 'func3', bits: 3 },
+        { name: 'rs1', bits: 5 },
+        { name: 'imm', bits: 12, type: 3 },
+    ],
+    config: { hspace: 800 },
+}

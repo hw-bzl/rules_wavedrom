@@ -1,0 +1,16 @@
+{
+  "homepage": "https://github.com/hw-bzl/rules_wavedrom",
+  "maintainers": [
+    {
+        "email": "26427366+UebelAndre@users.noreply.github.com",
+        "github": "UebelAndre",
+        "github_user_id": 26427366,
+        "name": "UebelAndre"
+    }
+  ],
+  "repository": [
+    "github:hw-bzl/rules_wavedrom"
+  ],
+  "versions": [],
+  "yanked_versions": {}
+}

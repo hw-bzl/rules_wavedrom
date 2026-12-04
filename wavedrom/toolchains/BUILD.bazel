@@ -1,0 +1,20 @@
+"""The toolchain rules_wavedrom registers: `wavedrom_cli` built from source.
+
+It has no platform constraints, so it renders on any execution platform with
+a C toolchain.
+"""
+
+load("//wavedrom:wavedrom_toolchain.bzl", "wavedrom_toolchain")
+
+package(default_visibility = ["//visibility:public"])
+
+wavedrom_toolchain(
+    name = "wavedrom_cli",
+    wavedrom = "//tools/wavedrom_cli",
+)
+
+toolchain(
+    name = "wavedrom_cli_toolchain",
+    toolchain = ":wavedrom_cli",
+    toolchain_type = "//wavedrom:toolchain_type",
+)

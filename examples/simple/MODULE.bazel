@@ -1,0 +1,16 @@
+"""Downstream example: shows what a consumer's MODULE.bazel looks like."""
+
+module(
+    name = "rules_wavedrom_example",
+    version = "0.0.0",
+)
+
+# Nothing else is needed. rules_wavedrom registers a toolchain that builds
+# `wavedrom_cli` from source with the C toolchain.
+bazel_dep(name = "rules_wavedrom", version = "0.0.0")
+local_path_override(
+    module_name = "rules_wavedrom",
+    path = "../..",
+)
+
+bazel_dep(name = "bazel_skylib", version = "1.9.0")

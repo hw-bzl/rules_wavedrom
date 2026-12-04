@@ -1,0 +1,18 @@
+{
+    "name": "rules_wavedrom",
+    "private": true,
+    "description": "The JavaScript `wavedrom_cli` embeds (`dependencies`, fetched by Bazel from `package-lock.json`) and the tools that lint this repository (`devDependencies`, never used by the build).",
+    "scripts": {
+        "format": "prettier --write \"**/*.{js,mjs}\"",
+        "format:check": "prettier --check \"**/*.{js,mjs}\"",
+        "lint": "eslint ."
+    },
+    "dependencies": {
+        "wavedrom": "3.11.1"
+    },
+    "devDependencies": {
+        "@eslint/js": "10.0.1",
+        "eslint": "10.16.0",
+        "prettier": "3.10.2"
+    }
+}

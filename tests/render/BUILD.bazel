@@ -1,0 +1,44 @@
+load("@bazel_skylib//rules:build_test.bzl", "build_test")
+load("@bazel_skylib//rules:diff_test.bzl", "diff_test")
+load("//wavedrom:wavedrom_svg.bzl", "wavedrom_svg")
+
+_SOURCES = [
+    "assign",
+    "reg",
+    "signal",
+    "skin",
+]
+
+[
+    wavedrom_svg(
+        name = source,
+        src = "{}.json5".format(source),
+    )
+    for source in _SOURCES
+]
+
+wavedrom_svg(
+    name = "custom_out",
+    src = "signal.json5",
+    out = "nested/handshake.svg",
+)
+
+build_test(
+    name = "render_test",
+    targets = _SOURCES + [":custom_out"],
+)
+
+# Pins the output of the embedded wavedrom. Expect to regenerate these when
+# its version changes:
+#   bazel build //tests/render:all && cp bazel-bin/tests/render/{assign,reg}.svg tests/render/golden/
+[
+    diff_test(
+        name = "{}_golden_test".format(source),
+        file1 = ":{}".format(source),
+        file2 = "golden/{}.svg".format(source),
+    )
+    for source in [
+        "assign",
+        "reg",
+    ]
+]
